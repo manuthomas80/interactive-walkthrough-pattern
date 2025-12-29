@@ -1,0 +1,150 @@
+# Interactive Walkthrough Pattern for AI Assistants
+
+A standardized pattern for creating step-by-step guided explanations with interactive navigation in AI-powered development tools.
+
+## What is This?
+
+The **Interactive Walkthrough (`<IW>`) Pattern** provides a structured approach for AI assistants (like Claude) to deliver complex explanations through navigable, step-by-step walkthroughs. Instead of dumping information all at once, the AI guides users through content with:
+
+- **Step-by-step navigation** (Next/Back)
+- **Deep-dive branching** (Explain More)
+- **Tree-style exploration** (recursive sub-topics)
+- **Progress tracking** (Main Menu, Where am I?)
+- **Session documentation** (auto-generated on exit)
+
+## Key Features
+
+### For Users
+- Navigate complex topics at your own pace
+- Drill down into any concept with "Explain More"
+- Jump to any step or return to main menu anytime
+- Get comprehensive documentation generated automatically
+
+### For AI Assistants
+- Standardized templates for consistent UX
+- Clear menu system (4 menus cover all scenarios)
+- Path-based navigation (`/2/1/3` = Step 2 > Branch 1 > Topic 3)
+- Depth-aware behavior (warnings at depth 5+)
+- Clean terminal during walkthrough (batch docs at end)
+
+## Quick Start
+
+### Triggering a Walkthrough
+
+Include `<IW>` in your request:
+
+```
+Explain the authentication flow <IW>
+```
+
+```
+Walk me through this architecture diagram <IW>
+```
+
+### Navigation Commands
+
+| Action | How |
+|--------|-----|
+| Next step | Click "Next ->" |
+| Previous step | Click "<- Back" |
+| Deep dive | Click "Explain More" |
+| Jump to step | Type "step 3" in Other field |
+| Show progress | Type "main menu" |
+| Exit | Type "exit" |
+
+## Pattern Structure
+
+```
+WALKTHROUGH START
+    |
+    v
++---------------------------+
+|  Phase 1: Overview        |  <- Show outline, confirm start
++---------------------------+
+    |
+    v
++---------------------------+
+|  Phase 2: Step Display    |  <- Template-based content
++---------------------------+
+    |
+    v
++---------------------------+
+|  Phase 3: Navigation      |  <- AskUserQuestion menu
++---------------------------+
+    |
+    v (repeat for each step)
+    |
++---------------------------+
+|  Phase 4: Exit/Summary    |  <- Generate docs, show takeaways
++---------------------------+
+```
+
+## Menu System
+
+The pattern uses 4 standardized menus:
+
+| Menu | Purpose |
+|------|---------|
+| **M1: Start** | Begin walkthrough, skip to step, exit |
+| **M2: Navigate** | Universal navigation (adapts to depth) |
+| **M3: Branch** | Select from 4 sub-topics |
+| **M4: Exit** | Save & Exit, Discard, Cancel |
+
+## Recursive Tree Navigation
+
+Explore topics to any depth while maintaining clear navigation:
+
+```
+Root: Authentication Walkthrough
+├── * Step 1: Overview
+├── > Step 2: OAuth Flow           <-- CURRENT
+│       ├── > Token Generation      <-- ACTIVE BRANCH
+│       │       ├── JWT Structure
+│       │       └── Signing Methods
+│       └── - Token Validation
+├── - Step 3: Session Management
+└── - Step 4: Security Best Practices
+```
+
+## Example Output
+
+See the [examples/aav-pattern-walkthrough](examples/aav-pattern-walkthrough/) folder for a complete sample session output, including:
+
+- Session index with exploration tree
+- 6 polished documentation files
+- Comprehensive summary
+
+This example demonstrates a walkthrough of the AAV (Arranger-Actor-Validator) testing pattern, exploring 5 levels deep with branching.
+
+## Use Cases
+
+- **Code walkthroughs**: Explain complex codebases step by step
+- **Architecture diagrams**: Navigate visual documentation interactively
+- **Concept explanations**: Break down difficult topics into digestible chunks
+- **Onboarding guides**: New team member documentation with depth options
+- **Debug sessions**: Systematic problem exploration
+
+## Contributing
+
+We welcome contributions! See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
+
+### Areas for Improvement
+
+- [ ] Adapt pattern for different AI platforms
+- [ ] Add more navigation options
+- [ ] Improve session documentation format
+- [ ] Create visual examples/demos
+- [ ] Add internationalization support
+- [ ] Develop testing strategies
+
+## License
+
+MIT License - see [LICENSE](LICENSE)
+
+## Credits
+
+Originally developed for use with [Claude Code](https://claude.ai/code) by Anthropic.
+
+---
+
+**Have ideas for improving this pattern?** Open an issue or submit a PR!
