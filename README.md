@@ -14,9 +14,9 @@ The **Interactive Walkthrough (`<IW>`) Pattern** provides a structured approach 
 
 ## Demo Video
 
-[![Watch the Demo](https://img.shields.io/badge/Watch-Demo%20Video-red?style=for-the-badge&logo=youtube)](https://www.youtube.com/watch?v=2uK4JPS2PLo)
+[![Watch the Demo](https://img.youtube.com/vi/2uK4JPS2PLo/maxresdefault.jpg)](https://www.youtube.com/watch?v=2uK4JPS2PLo)
 
-> See the Interactive Walkthrough pattern in action - navigating steps, branching into sub-topics, and generating documentation.
+> Click the image above to watch the Interactive Walkthrough pattern in action - navigating steps, branching into sub-topics, and generating documentation.
 
 ## Key Features
 
