@@ -12,6 +12,13 @@ The **Interactive Walkthrough (`<IW>`) Pattern** provides a structured approach 
 - **Progress tracking** (Main Menu, Where am I?)
 - **Session documentation** (auto-generated on exit)
 
+## Demo Video
+
+<!-- TODO: Replace with actual video link after recording -->
+[![Watch the Demo](https://img.shields.io/badge/Watch-Demo%20Video-red?style=for-the-badge&logo=youtube)](VIDEO_LINK_HERE)
+
+> See the Interactive Walkthrough pattern in action - navigating steps, branching into sub-topics, and generating documentation.
+
 ## Key Features
 
 ### For Users
@@ -105,6 +112,17 @@ Root: Authentication Walkthrough
 ├── - Step 3: Session Management
 └── - Step 4: Security Best Practices
 ```
+
+## Try It Yourself
+
+1. Clone this repo
+2. Open with [Claude Code](https://claude.ai/code)
+3. Run:
+```
+Explain examples/design-docs/AAV-PATTERN.md <IW>
+```
+
+See [examples/design-docs/](examples/design-docs/) for documents you can run IW on.
 
 ## Example Output
 
