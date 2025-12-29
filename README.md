@@ -14,8 +14,7 @@ The **Interactive Walkthrough (`<IW>`) Pattern** provides a structured approach 
 
 ## Demo Video
 
-<!-- TODO: Replace with actual video link after recording -->
-[![Watch the Demo](https://img.shields.io/badge/Watch-Demo%20Video-red?style=for-the-badge&logo=youtube)](VIDEO_LINK_HERE)
+[![Watch the Demo](https://img.shields.io/badge/Watch-Demo%20Video-red?style=for-the-badge&logo=youtube)](https://www.youtube.com/watch?v=2uK4JPS2PLo)
 
 > See the Interactive Walkthrough pattern in action - navigating steps, branching into sub-topics, and generating documentation.
 
@@ -40,12 +39,36 @@ The **Interactive Walkthrough (`<IW>`) Pattern** provides a structured approach 
 
 Include `<IW>` in your request:
 
+**Design Documents:**
 ```
-Explain the authentication flow <IW>
+Explain examples/design-docs/AAV-PATTERN.md <IW>
+```
+```
+Walk me through our GDD.md <IW>
 ```
 
+**Code Walkthroughs:**
 ```
-Walk me through this architecture diagram <IW>
+Explain src/services/AuthService.ts <IW>
+```
+```
+How does the payment flow work? <IW>
+```
+
+**Concepts:**
+```
+Explain dependency injection <IW>
+```
+```
+Walk me through OAuth 2.0 <IW>
+```
+
+**Architecture:**
+```
+Explain the microservices architecture <IW>
+```
+```
+Walk me through this sequence diagram <IW>
 ```
 
 ### Navigation Commands
@@ -126,13 +149,25 @@ See [examples/design-docs/](examples/design-docs/) for documents you can run IW 
 
 ## Example Output
 
-See the [examples/aav-pattern-walkthrough](examples/aav-pattern-walkthrough/) folder for a complete sample session output, including:
+See the [Claude/Docs/Sessions/2025-12-29-AAV-Pattern](Claude/Docs/Sessions/2025-12-29-AAV-Pattern/) folder for a real session output from the demo video:
 
-- Session index with exploration tree
-- 6 polished documentation files
-- Comprehensive summary
+```
+Claude/Docs/Sessions/2025-12-29-AAV-Pattern/
+├── 00-Session-Index.md              <- Start here
+└── docs/
+    ├── 00-Comprehensive-Summary.md  <- Full synthesis
+    ├── 01-AAV-Pattern-Overview.md
+    ├── 02-AAV-vs-AAA.md
+    ├── 03-Phase-Ownership.md
+    └── 04-ActionContext.md
+```
 
-This example demonstrates a walkthrough of the AAV (Arranger-Actor-Validator) testing pattern, exploring 5 levels deep with branching.
+This session explored:
+- **Step 1**: Why AAV? (with deep dive into AAV vs AAA, Code Comparison)
+- **Step 4**: Validator Phase (with ActionContext exploration)
+- **Q&A**: "Who handles A,A,V?" - Phase ownership diagram
+
+All documentation was auto-generated on exit using the `Save & Exit` option.
 
 ## Use Cases
 
